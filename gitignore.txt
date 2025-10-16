@@ -39,3 +39,7 @@ out/
 *.zip
 *.tar.gz
 *.rar
+
+### Environment variables ###
+.env
+*.env

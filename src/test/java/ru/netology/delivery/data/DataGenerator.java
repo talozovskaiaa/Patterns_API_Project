@@ -8,6 +8,7 @@ import java.util.Locale;
 import java.util.Random;
 
 public class DataGenerator {
+
     private DataGenerator() {
     }
 
@@ -48,28 +49,76 @@ public class DataGenerator {
             );
         }
 
-        public static class UserInfo {
-            private final String city;
-            private final String name;
-            private final String phone;
+        // Вложенный класс для пользователя API
+        public static class ApiUser {
+            private String login;
+            private String password;
+            private String status;
 
-            public UserInfo(String city, String name, String phone) {
-                this.city = city;
-                this.name = name;
-                this.phone = phone;
+            public ApiUser(String login, String password, String status) {
+                this.login = login;
+                this.password = password;
+                this.status = status;
             }
 
-            public String getCity() {
-                return city;
+            public String getLogin() {
+                return login;
             }
 
-            public String getName() {
-                return name;
+            public String getPassword() {
+                return password;
             }
 
-            public String getPhone() {
-                return phone;
+            public String getStatus() {
+                return status;
             }
+        }
+
+        // Метод для генерации пользователя API
+        public static ApiUser getRegisteredUser(String status) {
+            return new ApiUser(
+                    generateLogin(),
+                    generatePassword(),
+                    generateStatus(status)
+            );
+        }
+
+        public static String generatePassword() {
+            Faker faker = new Faker();
+            return faker.internet().password();
+        }
+
+        public static String generateLogin() {
+            Faker faker = new Faker();
+            return faker.name().username();
+        }
+
+        public static String generateStatus(String status) {
+            return status;
+        }
+    }
+
+    public static class UserInfo {
+        private final String city;
+        private final String name;
+        private final String phone;
+
+        public UserInfo(String city, String name, String phone) {
+            this.city = city;
+            this.name = name;
+            this.phone = phone;
+        }
+
+        public String getCity() {
+            return city;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public String getPhone() {
+            return phone;
         }
     }
 }

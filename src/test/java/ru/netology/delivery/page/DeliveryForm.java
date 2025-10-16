@@ -18,6 +18,9 @@ public class DeliveryForm {
     private final Locator notifications;
     private final Locator replanNotifications;
     private final Locator replanButton;
+    private final Locator loginButton;
+    private final Locator passwordButton;
+    private final Locator buttonContinue;
 
 
     public DeliveryForm(Page page) {
@@ -32,11 +35,29 @@ public class DeliveryForm {
         this.notifications = page.locator("[data-test-id='success-notification'] .notification__content");
         this.replanNotifications = page.locator("[data-test-id='replan-notification'] .notification__content");
         this.replanButton = page.locator("[data-test-id='replan-notification'] button:has-text('Перепланировать')");
+        this.loginButton = page.locator("[data-test-id=login] input");
+        this.passwordButton = page.locator("[data-test-id=password] input");
+        this.buttonContinue = page.locator("button:has-text('Продолжить')");
 
 
     }
 
-    public void fillingAndSendingForm(DataGenerator.Registration.UserInfo user, String meetingDate) {
+    public void loginWithUser(String login, String password) {
+        loginButton.fill(login);
+        passwordButton.fill(password);
+        buttonContinue.click();
+    }
+
+    public void validationText(String locator, String text) {
+        Locator personalAccountHeader = page.locator(locator);
+        personalAccountHeader.waitFor();
+
+        String headerText = personalAccountHeader.textContent();
+        Assertions.assertTrue(headerText.contains(text),
+                "Фактический текст: " + headerText);
+    }
+
+    public void fillingAndSendingForm(DataGenerator.UserInfo user, String meetingDate) {
         cityInputField.fill(user.getCity());
         clearDataField();
         dateInputField.fill(meetingDate);

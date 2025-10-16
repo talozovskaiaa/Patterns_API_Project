@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="ru.netology.delivery.test.DeliveryTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-10-10T10:00:58" hostname="MacBook-Pro-Tatana.local" time="6.18">
+<testsuite name="ru.netology.delivery.test.DeliveryTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-10-16T16:56:02" hostname="MacBook-Pro-Tatana.local" time="5.515">
   <properties/>
-  <testcase name="Playwright Test in Page Object" classname="ru.netology.delivery.test.DeliveryTests" time="6.18"/>
+  <testcase name="1 case: check Log In With Valid Data" classname="ru.netology.delivery.test.DeliveryTests" time="5.515"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
