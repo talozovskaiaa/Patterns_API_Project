@@ -2,6 +2,7 @@ package ru.netology.delivery.page;
 
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.RequestOptions;
+import io.github.cdimascio.dotenv.Dotenv;
 import io.qameta.allure.Allure;
 import org.junit.jupiter.api.Assertions;
 import ru.netology.delivery.data.DataGenerator;
@@ -16,6 +17,12 @@ public class MainPageObject {
     Browser browser;
     Page page;
 
+    private String baseUrl;
+
+    public String getBaseUrl() {
+        return baseUrl;
+    }
+
     public static void setupAllureReports() {
         System.setProperty("allure.results.directory", "build/allure-results");
     }
@@ -26,12 +33,16 @@ public class MainPageObject {
     public Page setUP() {
         setupAllureReports();
 
+        Dotenv dotenv = Dotenv.load();
+        baseUrl = dotenv.get("BASE_URL");
+        //baseUrl = System.getenv("BASE_URL");
+
         playwright = Playwright.create();
         browser = playwright.chromium().launch(new BrowserType.LaunchOptions()
                 .setHeadless(false));
 
         page = browser.newPage(); /// добавила только что
-        page.navigate("http://localhost:9999");
+        page.navigate(baseUrl);
         page.setDefaultTimeout(5000);
 
         return page;
@@ -78,7 +89,7 @@ public class MainPageObject {
 
     public DataGenerator.Registration.ApiUser createUserViaApi(String status) {
         APIRequestContext request = playwright.request().newContext(
-                new APIRequest.NewContextOptions().setBaseURL("http://localhost:9999")
+                new APIRequest.NewContextOptions().setBaseURL(baseUrl)
         );
 
         DataGenerator.Registration.ApiUser user = DataGenerator.Registration.getRegisteredUser(status);
