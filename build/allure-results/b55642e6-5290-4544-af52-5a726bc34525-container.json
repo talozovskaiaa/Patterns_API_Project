@@ -1,0 +1,1 @@
+{"uuid":"b55642e6-5290-4544-af52-5a726bc34525","name":"DeliveryTests","children":["aab9369e-fcc4-4c2f-a799-a51207cfda36","2c4665be-5f56-4c9a-88e2-7db82ab2c8e1"],"befores":[{"name":"setupAll","status":"passed","stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1762531641985,"stop":1762531641986}],"afters":[],"start":1762531641924,"stop":1762531650815}

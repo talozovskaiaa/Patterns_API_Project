@@ -47,6 +47,19 @@ test {
     useJUnitPlatform()
     systemProperties System.getProperties()
     systemProperties 'allure.results.directory': 'build/allure-results'
+
+    // Ограничиваем параллелизм для Playwright
+    maxParallelForks = 2
+
+    // Системные свойства для JUnit 5
+    systemProperties['junit.jupiter.execution.parallel.enabled'] = 'true'
+    systemProperties['junit.jupiter.execution.parallel.mode.default'] = 'concurrent'
+    systemProperties['junit.jupiter.execution.parallel.mode.classes.default'] = 'same_thread' // Важно!
+
+    testLogging {
+        events "passed", "skipped", "failed"
+        showStandardStreams = true
+    }
 }
 
 allure {
