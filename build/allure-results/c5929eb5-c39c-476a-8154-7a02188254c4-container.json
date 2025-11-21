@@ -1,0 +1,1 @@
+{"uuid":"c5929eb5-c39c-476a-8154-7a02188254c4","name":"WireMockTests","children":["c4c4865c-4e57-4ac0-87ad-ae4e3e8804eb"],"befores":[{"name":"setupAll","status":"passed","stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1763748790504,"stop":1763748790505}],"afters":[],"start":1763748790464,"stop":1763748797504}

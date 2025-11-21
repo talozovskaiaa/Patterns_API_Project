@@ -10,9 +10,9 @@ import ru.netology.delivery.page.MainPageObject;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import io.restassured.response.Response;
 
-import static com.github.tomakehurst.wiremock.client.WireMock.get;
-import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
-import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
+import java.io.File;
+
+import static com.github.tomakehurst.wiremock.client.WireMock.*;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
 import static io.restassured.RestAssured.given;
 
@@ -47,6 +47,26 @@ public class WireMockTests {
                         .withHeader("Content-Type", "text/plain")
                         .withStatus(200)
                         .withBodyFile("json/glossary.json")));
+
+        wireMockServer.stubFor(post(urlEqualTo("/api/auth"))
+                .withHeader("x-test-scenario", equalTo("500-error"))
+                .willReturn(aResponse()
+                        .withHeader("Content-Type", "application/json")
+                        .withStatus(500)
+                        .withBody("{\"error\": \"Internal Server Error\", \"message\": \"Oops, 500 Internal Server Error\"}")));
+
+        wireMockServer.stubFor(post(urlEqualTo("/api/auth"))
+                .withRequestBody(containing("\"login\": \"thea.farrell\""))
+                .willReturn(aResponse()
+                        .withHeader("Content-Type", "application/json")
+                        .withStatus(400)
+                        .withBody("{\"error\": \"Bad Request\", \"message\": \"Invalid request\"}")));
+
+        wireMockServer.stubFor(post(urlEqualTo("/api/auth"))
+                .willReturn(aResponse()
+                        .withHeader("Content-Type", "application/json")
+                        .withStatus(200)
+                        .withBodyFile("json/this.json")));
     }
 
     @AfterEach
@@ -78,5 +98,62 @@ public class WireMockTests {
         String title = response.jsonPath().get("glossary.title");
         System.out.println(title);
         Assertions.assertEquals("example glossary", title);
+    }
+
+    @Test
+    @DisplayName("Test 1: 200 Response")
+    public void testValidLogin() {
+        File requestBodyFile = new File("src/test/resources/__files/json/this.json");
+
+        Response response = given()
+                .contentType("application/json")
+                .body(requestBodyFile)
+                .when()
+                .post("http://localhost:8090/api/auth")
+                .then()
+                .statusCode(200)
+                .extract()
+                .response();
+
+        Assertions.assertEquals(200, response.getStatusCode());
+    }
+
+    @Test
+    @DisplayName("Test 2: 400 Bad Request")
+    public void testRequest400() {
+        Response response = given()
+                .contentType("application/json")
+                .body("\"login\": \"thea.farrell\"")
+                .when()
+                .post("http://localhost:8090/api/auth")
+                .then()
+                .statusCode(400)
+                .extract()
+                .response();
+
+        Assertions.assertEquals(400, response.getStatusCode());
+        String responseBody = response.getBody().asString();
+        Assertions.assertTrue(responseBody.contains("Bad Request"));
+    }
+
+    @Test
+    @DisplayName("Test 3: 500 Server Error")
+    public void testResponse500() {
+        File requestBodyFile = new File("src/test/resources/__files/json/this.json");
+
+        Response response = given()
+                .contentType("application/json")
+                .header("x-test-scenario", "500-error")
+                .body(requestBodyFile)
+                .when()
+                .post("http://localhost:8090/api/auth")
+                .then()
+                .statusCode(500)
+                .extract()
+                .response();
+
+        Assertions.assertEquals(500, response.getStatusCode());
+        String responseBody = response.getBody().asString();
+        Assertions.assertTrue(responseBody.contains("Server Error"));
     }
 }
