@@ -1,7 +1,7 @@
 # Delivery Service Automation Tests
 
 ## Project Description
-Automated testing project for delivery service web application using Playwright and Java. Includes UI and API tests with Allure reporting.
+Automated testing project for delivery service web application using Playwright and Java. Includes UI and API tests with Allure reporting. The project also includes API mocking capabilities using WireMock for isolated testing.
 
 ## Technology Stack
 - **Java 17** - main programming language
@@ -10,6 +10,8 @@ Automated testing project for delivery service web application using Playwright 
 - **Allure** - test reporting
 - **Gradle** - build system
 - **Dotenv** - environment configuration
+- **WireMock** - API mocking and service virtualization
+- **REST Assured** - API testing library
 
 ## Prerequisites
 - Java 17 or higher
@@ -22,3 +24,15 @@ Automated testing project for delivery service web application using Playwright 
 ```bash
 git clone <repository-url>
 cd Patterns_API_Project
+
+cp .env.example .env
+# Edit .env file with your configuration
+
+# Run all tests
+./gradlew test
+
+# Run specific test class
+./gradlew test --tests "ru.netology.delivery.test.WireMockTests"
+
+# Run tests with Allure report
+./gradlew test allureServe

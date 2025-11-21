@@ -111,6 +111,7 @@ public class MainPageObject {
         Assertions.assertEquals(200, response.status(), "Пользователь должен быть создан успешно");
 
         System.out.println("User created successfully: " + user.getLogin());
+        System.out.println("User created successfully: " + user.getPassword());
 
         // Закрываем контекст
         request.dispose();

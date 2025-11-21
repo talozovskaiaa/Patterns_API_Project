@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ru.netology.delivery.test.WireMockTests" tests="1" skipped="0" failures="0" errors="0" timestamp="2025-11-21T14:57:10" hostname="MacBook-Pro-Tatana.local" time="7.118">
+  <properties/>
+  <testcase name="testStatusCodePositive()" classname="ru.netology.delivery.test.WireMockTests" time="7.118"/>
+  <system-out><![CDATA[User creation status: 200
+User created successfully: vashti.wolf
+User created successfully: m12uv1hcqn
+]]></system-out>
+  <system-err><![CDATA[[ForkJoinPool-1-worker-1] INFO org.eclipse.jetty.util.log - Logging initialized @6682ms to org.eclipse.jetty.util.log.Slf4jLog
+[ForkJoinPool-1-worker-1] INFO org.eclipse.jetty.server.Server - jetty-9.4.49.v20220914; built: 2022-09-14T01:07:36.601Z; git: 4231a3b2e4cb8548a412a789936d640a97b1aa0a; jvm 17.0.16+8-LTS
+[ForkJoinPool-1-worker-1] INFO org.eclipse.jetty.server.handler.ContextHandler - Started o.e.j.s.ServletContextHandler@3617b9ff{/__admin,null,AVAILABLE}
+[ForkJoinPool-1-worker-1] INFO org.eclipse.jetty.server.handler.ContextHandler.ROOT - RequestHandlerClass from context returned com.github.tomakehurst.wiremock.http.StubRequestHandler. Normalized mapped under returned 'null'
+[ForkJoinPool-1-worker-1] INFO org.eclipse.jetty.server.handler.ContextHandler - Started o.e.j.s.ServletContextHandler@49ea5f57{/,null,AVAILABLE}
+[ForkJoinPool-1-worker-1] INFO org.eclipse.jetty.server.AbstractConnector - Started NetworkTrafficServerConnector@828aa5f{HTTP/1.1, (http/1.1, h2c)}{0.0.0.0:8090}
+[ForkJoinPool-1-worker-1] INFO org.eclipse.jetty.server.Server - Started @7093ms
+[ForkJoinPool-1-worker-1] INFO org.eclipse.jetty.server.AbstractConnector - Stopped NetworkTrafficServerConnector@828aa5f{HTTP/1.1, (http/1.1, h2c)}{0.0.0.0:8090}
+[ForkJoinPool-1-worker-1] INFO org.eclipse.jetty.server.handler.ContextHandler - Stopped o.e.j.s.ServletContextHandler@49ea5f57{/,null,STOPPED}
+[ForkJoinPool-1-worker-1] INFO org.eclipse.jetty.server.handler.ContextHandler - Stopped o.e.j.s.ServletContextHandler@3617b9ff{/__admin,null,STOPPED}
+]]></system-err>
+</testsuite>
